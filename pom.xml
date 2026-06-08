@@ -1,4 +1,4 @@
-<project  xmlns="http://maven.apache.org/POM/4.0.0"  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0  http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xsi:schemaLocation='http://maven.apache.org/POM/4.0.0  http://maven.apache.org/xsd/maven-4.0.0.xsd' xmlns='http://maven.apache.org/POM/4.0.0' xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'>
 	
 	<groupId>cc.mashroom.squirrel</groupId><artifactId>squirrel-server</artifactId>
 	
@@ -8,80 +8,80 @@
 	<name>squirrel-server</name>
 	<url>https://mashroom.cc</url>
 
-	<properties >
+	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 	
-	<dependencies >
+	<dependencies>
 	
-		<dependency >
+		<dependency>
 			<groupId>io.netty</groupId><artifactId>netty-transport-native-epoll</artifactId><version>4.1.33.Final</version><classifier>linux-x86_64</classifier>
 		</dependency>
 	
-		<dependency >
+		<dependency>
 		    <groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId><version>2.1.6.RELEASE</version>
 		    <exclusions><exclusion><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-tomcat</artifactId></exclusion></exclusions>
 		</dependency>
 		
-		<dependency >
+		<dependency>
     		<groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-undertow</artifactId> <version>2.1.6.RELEASE</version>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-aop</artifactId><version>2.1.6.RELEASE</version>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-thymeleaf</artifactId><version>2.1.6.RELEASE</version>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>com.github.jarod</groupId><artifactId>qqwry-java</artifactId><version>0.7.2</version>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>mysql</groupId><artifactId>mysql-connector-java</artifactId><version>5.1.47</version>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>org.apache.hadoop</groupId><artifactId>hadoop-client</artifactId><version>3.1.0</version>
 			<exclusions><exclusion><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-core</artifactId></exclusion><exclusion><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-annotations</artifactId></exclusion><exclusion><groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId></exclusion><exclusion><groupId>commons-io</groupId><artifactId>commons-io</artifactId></exclusion></exclusions>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>org.projectlombok</groupId><artifactId>lombok</artifactId><version>1.18.6</version><scope>provided</scope>
 		</dependency>
 
-		<dependency >
+		<dependency>
 			<groupId>cc.mashroom.squirrel</groupId><artifactId>squirrel-paip</artifactId><version>v1.0.2</version>
 		</dependency>
 		
-		<dependency >
+		<dependency>
 			<groupId>cc.mashroom</groupId><artifactId>mashroom-plugin</artifactId><version>v1.0.1</version>
 		</dependency>
 		
 	</dependencies>
 	
-	<build >
-		<extensions >
-			<extension >
+	<build>
+		<extensions>
+			<extension>
 				<groupId>kr.motd.maven</groupId><artifactId>os-maven-plugin</artifactId><version>1.5.0.Final</version>
 			</extension>
 		</extensions>
-    	<pluginManagement >
-			<plugins >
-				<plugin >
+    	<pluginManagement>
+			<plugins>
+				<plugin>
 					<groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.6.1</version><configuration><source>1.8</source><target>1.8</target></configuration>
 				</plugin>
-				<plugin >
+				<plugin>
 					<groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
 				</plugin>
-				<plugin >
+				<plugin>
 			        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.1.0</version>
-					<executions >
-						<execution >
+					<executions>
+						<execution>
 							<id>copy-dependencies</id><phase>package</phase><goals><goal>copy-dependencies</goal></goals>
-							<configuration >
+							<configuration>
 								<outputDirectory>target/lib</outputDirectory>
 							</configuration>
 						</execution>
@@ -91,4 +91,14 @@
 		</pluginManagement>
 	</build>
 	
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.netty</groupId>
+				<artifactId>netty-transport-native-epoll</artifactId>
+				<version>4.1.135.Final</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 </project>
